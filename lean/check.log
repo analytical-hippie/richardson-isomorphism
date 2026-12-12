@@ -1,0 +1,191 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking RichardsonWeights
+'Richardson.exchange_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.increment_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.column_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.three_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.torus_column_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.diagonal_is_column_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PluckerAction
+'Richardson.orbit_from_cone' does not depend on any axioms
+'Richardson.diagonal_contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Linearization
+'Richardson.diagonalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrbitGraph
+'Richardson.below_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transport
+'Richardson.columns_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.graph_recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Diagram
+'Richardson.dual_semi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.turn_semi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Components
+'Richardson.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.component_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.embed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Metric
+'Richardson.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.transport_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exchanges
+'Richardson.swap_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Swap.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Columns
+'Richardson.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WordProjection
+'Richardson.match_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.extend_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Prefix
+Checking Rounding
+'Richardson.Bounds.cannot_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Corners
+'Richardson.Bounds.lock_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Bounds.lock_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Separation
+'Richardson.Bounds.cut_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rigidity
+'Richardson.Bounds.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reduction
+'Richardson.graph_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.path_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Richardson.from_graph {R R' : Richardson.Corridor} (v : Richardson.Valid R) (w : Richardson.Valid R')
+  (iso : Richardson.GraphIso R R') : Richardson.SemiIsomorphic (Richardson.full R) (Richardson.full R')
+'Richardson.from_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Richardson.conditional_converse {R R' : Richardson.Corridor} {X Y C : Type} [OfNat C 0] [OfNat C 1] [Mul C] [Add C]
+  [Sub C] {F : Richardson.ClosedSets X} {H : Richardson.ClosedSets Y} {G : Richardson.Presentation R X C}
+  {G' : Richardson.Presentation R' Y C} (v : Richardson.Valid R) (w : Richardson.Valid R') (g : Richardson.Geometry G F)
+  (g' : Richardson.Geometry G' H) (allX : F fun x => True) (allY : H fun x => True) {A : Richardson.TorusTheory G F}
+  {B : Richardson.TorusTheory G' H} (iso : Richardson.IsoInput A B) :
+  Richardson.SemiIsomorphic (Richardson.full R) (Richardson.full R')
+'Richardson.conditional_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.fits_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RowSpace
+Checking PivotExchange
+'Richardson.Rows.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Scaling
+'Richardson.Rows.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Polynomials
+'Richardson.Rows.Uni.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegularMaps
+'Richardson.Rows.axis_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Contraction
+'Richardson.Rows.plot_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.contract_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Commuting
+Richardson.Rows.commuting_converse {R Q : Richardson.Corridor} {K : Type} [Richardson.Rows.Field K]
+  (v : Richardson.Valid R) (w : Richardson.Valid Q) (e : Richardson.Rows.Iso R Q K) (h : Richardson.Rows.InPosition e) :
+  Richardson.SemiIsomorphic (Richardson.full R) (Richardson.full Q)
+'Richardson.Rows.commuting_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Atlas
+'Richardson.Rows.regular_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TorusActions
+'Richardson.Rows.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.Action.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Conjecture15
+def Richardson.Rows.Conjecture15 : (K : Type) → [inst : Richardson.Rows.Field K] → Prop :=
+fun K [Richardson.Rows.Field K] =>
+  ∀ {R Q : Richardson.Corridor},
+    Richardson.Valid R →
+      Richardson.Valid Q →
+        Richardson.Rows.ChartIsomorphic K R Q → Richardson.SemiIsomorphic (Richardson.full R) (Richardson.full Q)
+Richardson.Rows.conjecture15_of_position {K : Type} [Richardson.Rows.Field K]
+  (h : ∀ (R : Richardson.Corridor), Richardson.Valid R → Richardson.Rows.TorusPosition R K) :
+  Richardson.Rows.Conjecture15 K
+'Richardson.Rows.conjecture15_of_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.conjecture15_of_maximal_tori' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rank
+'Richardson.Rows.extend_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.frame_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Flags
+'Richardson.Rows.flags_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Classical
+def Richardson.Rows.FlagConjecture15 : (K : Type) → [inst : Richardson.Rows.Field K] → Prop :=
+fun K [Richardson.Rows.Field K] =>
+  ∀ {R Q : Richardson.Corridor} (v : Richardson.Valid R) (w : Richardson.Valid Q),
+    Richardson.Rows.LocusIsomorphic K v w → Richardson.SemiIsomorphic (Richardson.full R) (Richardson.full Q)
+Richardson.Rows.flag_reduction {K : Type} [Richardson.Rows.Field K]
+  (h : ∀ (R : Richardson.Corridor), Richardson.Valid R → Richardson.Rows.TorusPosition R K) :
+  Richardson.Rows.FlagConjecture15 K
+'Richardson.Rows.flag_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.flag_reduction_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.product_chart_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.point_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ActionCharts
+'Richardson.Rows.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.actionOfCharts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Richardson.Rows.flag_reduction_dimension {K : Type} [Richardson.Rows.Field K]
+  (dim : (R : Richardson.Corridor) → Richardson.Valid R → Richardson.Rows.ImageDimension R K)
+  (conj :
+    ∀ (R : Richardson.Corridor),
+      Richardson.Valid R →
+        ∀ (a b : Richardson.Rows.Action R K),
+          Richardson.Rows.Maximal a → Richardson.Rows.Maximal b → Richardson.Rows.Conjugate a b) :
+  Richardson.Rows.FlagConjecture15 K
+'Richardson.Rows.flag_reduction_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteAlignment
+'Richardson.Alignment.cyclic_align' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisMatching
+'Richardson.Rows.match_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ScalarRotation
+Checking Rotations
+'Richardson.Rows.align_diagonals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteCover
+'Richardson.Rows.compact_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coordinates
+'Richardson.Rows.field_of_definition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.rational_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocallyFinite
+Richardson.Rows.finite_closure_axes {R Q : Richardson.Corridor} {F : Type} [Field F] [Finite F] (v : Richardson.Valid R)
+  (w : Richardson.Valid Q) (h : Richardson.Rows.LocusIsomorphic (AlgebraicClosure F) v w) :
+  ∃ f,
+    Richardson.Rows.Matched f ∧
+      ∃ b,
+        ∀ (i : Richardson.Basis R),
+          f.f (Richardson.Rows.axis (AlgebraicClosure F) i) = Richardson.Rows.axis (AlgebraicClosure F) (b.f i)
+'Richardson.Rows.finite_closure_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AffineLine
+'Richardson.Rows.entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.projective_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Division
+'Richardson.Rows.division_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TwoEnds
+'Richardson.Rows.TwoEnds.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PivotChange
+'Richardson.Rows.supported_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Deformation
+'Richardson.Rows.Pencil.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LineSupport
+'Richardson.Rows.Pencil.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.link_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarkedEdges
+Richardson.Rows.finite_closure_conjecture (F : Type) [Field F] [Finite F] :
+  Richardson.Rows.FlagConjecture15 (AlgebraicClosure F)
+'Richardson.Rows.marked_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.finite_closure_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ComplexLimit
+'Richardson.Specialize.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceSpace
+'Richardson.Specialize.frame_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TracePlane
+'Richardson.Specialize.lift_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TracePatch
+'Richardson.Specialize.patch_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TraceChart
+'Richardson.Specialize.transfer_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ComplexConjecture
+def Richardson.Rows.FlagConjecture15 : (K : Type) → [inst : Richardson.Rows.Field K] → Prop :=
+fun K [Richardson.Rows.Field K] =>
+  ∀ {R Q : Richardson.Corridor} (v : Richardson.Valid R) (w : Richardson.Valid Q),
+    Richardson.Rows.LocusIsomorphic K v w → Richardson.SemiIsomorphic (Richardson.full R) (Richardson.full Q)
+Richardson.Rows.complex_converse {R Q : Richardson.Corridor} (v : Richardson.Valid R) (w : Richardson.Valid Q)
+  (h : Richardson.Rows.LocusIsomorphic ℂ v w) : Richardson.SemiIsomorphic (Richardson.full R) (Richardson.full Q)
+Richardson.Rows.complex_conjecture15 : Richardson.Rows.FlagConjecture15 ℂ
+'Richardson.Specialize.transfer_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.complex_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.complex_conjecture15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Rows.complex_chart_conjecture15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Audit
+'Richardson.Audit.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Audit.nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Richardson.Audit.identity_available' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 52 modules.

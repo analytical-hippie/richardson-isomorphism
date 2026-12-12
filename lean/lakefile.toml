@@ -1,0 +1,65 @@
+name = "RichardsonAxes"
+version = "1.0.0"
+defaultTargets = ["RichardsonAxes"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "RichardsonAxes"
+roots = [
+  "ActionCharts",
+  "AffineLine",
+  "Atlas",
+  "Audit",
+  "AxisMatching",
+  "Classical",
+  "Columns",
+  "Commuting",
+  "ComplexConjecture",
+  "ComplexLimit",
+  "Components",
+  "Conjecture15",
+  "Contraction",
+  "Coordinates",
+  "Corners",
+  "Deformation",
+  "Diagram",
+  "Division",
+  "Exchanges",
+  "FiniteAlignment",
+  "FiniteCover",
+  "Flags",
+  "LineSupport",
+  "Linearization",
+  "LocallyFinite",
+  "MarkedEdges",
+  "Metric",
+  "OrbitGraph",
+  "PivotChange",
+  "PivotExchange",
+  "PluckerAction",
+  "Polynomials",
+  "Prefix",
+  "Rank",
+  "Reduction",
+  "RegularMaps",
+  "RichardsonWeights",
+  "Rigidity",
+  "Rotations",
+  "Rounding",
+  "RowSpace",
+  "ScalarRotation",
+  "Scaling",
+  "Separation",
+  "TorusActions",
+  "TraceChart",
+  "TracePatch",
+  "TracePlane",
+  "TraceSpace",
+  "Transport",
+  "TwoEnds",
+  "WordProjection",
+]

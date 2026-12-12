@@ -1,0 +1,476 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm,top=27mm,bottom=28mm,headheight=14pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor,tikz,fancyhdr}
+\definecolor{ink}{HTML}{193B54}
+\definecolor{sea}{HTML}{006964}
+\definecolor{mist}{HTML}{D8EEEB}
+\definecolor{sand}{HTML}{F8E3B7}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+  pdftitle={Abstract isomorphisms of Grassmannian Richardson varieties},
+  pdfauthor={Akshat}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}AKSHAT}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}GRASSMANNIAN RICHARDSON VARIETIES}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{example}{Example}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sect}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Abstract isomorphisms of\\[4pt] Grassmannian Richardson varieties\par}
+\vspace{9pt}
+{\large Akshat\par}
+\vspace{3pt}
+{\small 12 December 2026 \quad$\cdot$\quad Preprint\par}
+\end{center}
+\begin{abstract}
+We prove that isomorphic closed Richardson varieties in ordinary complex
+Grassmannians have semi-isomorphic skew box posets. This establishes
+Conjecture~15 of \c{T}arigradschi and Xu. The key step recovers an
+abstract graph from the variety. We first adjust an isomorphism to match
+the coordinate planes. A line through two such planes is rigid under
+any connected torus fixing its endpoints. This recovers the edges of
+the basis exchange graph, from which matroid reconstruction determines
+the skew diagram up to the required symmetries.
+\end{abstract}
+
+\sect{The isomorphism problem}\label{sec:main}
+Let $\theta=\nu/\lambda$ be a skew Young diagram in an $m\times(n-m)$
+rectangle, with rows numbered from the top. Write $X_\theta$ for the
+nonempty closed Richardson variety in $\Gr(m,n)$ defined by the two
+opposite flags in Section~\ref{sec:flags}. We use reduced varieties.
+In the notation of \cite[\S4]{TX}, the outer partition is $\nu=\mu^\vee$.
+
+The poset $P(\theta)$ has the boxes of $\theta$ as elements. An immediate
+step to the right or down increases the order, and these steps generate
+the order. Two finite posets are \emph{semi-isomorphic} if their connected
+components can be paired so that each pair is order-isomorphic or
+order-anti-isomorphic. The choice can be made separately on each component.
+
+\begin{theorem}\label{thm:main}
+Let $X_\theta\subseteq\Gr(m,n)$ and $X_{\theta'}\subseteq\Gr(m',n')$
+be nonempty closed Richardson varieties over $\CC$. If they are
+isomorphic as algebraic varieties, then $P(\theta)$ and $P(\theta')$
+are semi-isomorphic.
+\end{theorem}
+
+Together with \cite[Proposition~14]{TX}, this gives a classification
+up to abstract isomorphism. The ranks and ambient dimensions may differ.
+The theorem concerns ordinary Grassmannians. Buch's broader conjecture
+for cominuscule flag varieties also involves root lengths \cite[Conjecture~1.5]{Buch}.
+
+\paragraph{Idea of the proof.}
+An abstract isomorphism need not respect the coordinate planes. We show
+that one can change it so that it does. The new map then preserves
+single exchanges of indices. The resulting unlabelled graph is enough
+to recover the componentwise orders. Appendix~\ref{app:finite} gives
+a second way to match the planes, closer to the Lean proof.
+
+\newpage
+\sect{From opposite flags to a graph}\label{sec:flags}
+Put $[n]=\{1,\ldots,n\}$ and fix a basis $e_1,\ldots,e_n$. Write
+$F_t=\Span(e_1,\ldots,e_t)$ and $E_t=\Span(e_{t+1},\ldots,e_n)$.
+Number the rows temporarily from the bottom, with $1\le r\le m$, and set
+\[
+ a_r=r+\lambda_{m+1-r},\qquad b_r=r+\nu_{m+1-r}.
+\]
+The sequences $A=(a_r)$ and $B=(b_r)$ are strictly increasing and
+$A\le B$ coordinatewise. In the conventions of \cite[\S2]{TX}, the
+conditions defining $X_\theta$ are
+\begin{equation}\label{eq:flags}
+ \dim(U\cap F_{b_r})\ge r,\qquad
+ \dim(U\cap E_{a_r-1})\ge m+1-r \qquad(1\le r\le m).
+\end{equation}
+For any index set $I$ put $V_I=\Span(e_i:i\in I)$. Among the $m$-subsets
+$I=(i_1<\cdots<i_m)$, exactly those in $\BB_\theta:=\{I:A\le I\le B\}$ give planes satisfying \eqref{eq:flags}.
+These planes are precisely the fixed points of the diagonal torus
+$D=(\GG_m)^n$ on $X_\theta$, since a subspace invariant under $D$ is
+a sum of coordinate lines.
+
+\begin{lemma}\label{lem:supp}
+If $\supp(U)=\{I:p_I(U)\ne0\}$ is the Pl\"ucker support, then
+$U\in X_\theta$ if and only if $\supp(U)\subseteq\BB_\theta$.
+\end{lemma}
+\begin{proof}
+Represent $U$ by the rows of a full-rank matrix. Its column bases are
+the members of $\supp(U)$. For any $J\subseteq[n]$, the rank of the
+columns in $J$ is $\max_{I\in\supp(U)}|I\cap J|$, since an independent
+set of columns extends to a basis. Projecting $U$ onto the coordinates
+outside $F_{b_r}$ and outside $E_{a_r-1}$, respectively, turns
+\eqref{eq:flags} into the bounds
+\[
+ |I\cap\{b_r+1,\ldots,n\}|\le m-r,\qquad
+ |I\cap [a_r-1]|\le r-1
+\]
+for every supported $I$, with $[0]=\varnothing$. These say $i_r\le b_r$
+and $i_r\ge a_r$, respectively.
+\end{proof}
+
+Let $\Gamma_\theta$ have vertex set $\BB_\theta$, with $I,J$ adjacent
+when $|I\setminus J|=|J\setminus I|=1$. This is a basis exchange graph,
+as we recall in Section~\ref{sec:reconstruct}.
+
+\begin{center}
+\begin{minipage}[c]{.29\linewidth}
+\centering
+\begin{tikzpicture}[x=0.87cm,y=0.87cm]
+\fill[mist] (2,1) rectangle (4,3);
+\fill[sand] (0,0) rectangle (1,1);
+\draw[gray!45,thin] (0,0) grid[xstep=.87cm,ystep=.87cm] (4,3);
+\draw[ink,thick] (0,0) rectangle (1,1) (2,1) rectangle (4,3);
+\draw[ink] (2,2)--(4,2) (3,1)--(3,3);
+\foreach \x/\y/\a in {0.5/0.5/1,2.5/1.5/4,3.5/1.5/5,2.5/2.5/5,3.5/2.5/6}
+  \node[ink] at (\x,\y) {\small $\a$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.67\linewidth}
+\textbf{Example.} For $\theta=(4,4,1)/(2,2,0)$ we have
+$A=(1,4,5)$ and $B=(2,6,7)$. A basis picks one element of
+$\{1,2\}$ and two of $\{4,5,6,7\}$. Position $3$ is never chosen.
+Thus $\Gamma_\theta$ has $2\binom42=12$ vertices. The two factors
+correspond to the isolated box and the square. The labels are the
+diagonal indices $t$ of Section~\ref{sec:reconstruct}.
+\end{minipage}
+\end{center}
+
+\newpage
+\sect{Recovering the vertices and edges}\label{sec:geo}
+The two steps below use different features of the torus action. Finiteness
+of the fixed set identifies the vertices. Lines in the Pl\"ucker embedding
+then identify the edges.
+
+\begin{lemma}\label{lem:align}
+Let $T_1,T_2$ be algebraic tori acting on a complex projective variety
+$Z$, each with finitely many fixed points. There is an automorphism of
+$Z$ carrying $Z^{T_1}$ onto $Z^{T_2}$ as sets.
+\end{lemma}
+\begin{proof}
+The images of the two tori lie in the connected algebraic group
+$G=\Aut^0(Z)$, by representability of the automorphism functor for a
+projective variety \cite[\S2]{Brion}. Replace each torus by its image,
+which is again a torus, possibly trivial. The structure theorem for
+connected algebraic groups gives a connected affine normal subgroup
+$N$ with $G/N$ an abelian variety \cite[Theorem~8.27]{Milne}.
+Both tori lie in $N$. Indeed a homomorphism from $\GG_m$ to an abelian
+variety extends to $\PP^1$ by properness and is constant, since an
+abelian variety contains no rational curves. Indeed, invariant differentials span its cotangent
+spaces, while $\PP^1$ has no nonzero regular differentials. In
+characteristic zero this forces the map to be constant. Apply this
+to each factor.
+
+Choose maximal tori $S_i$ of $N$ containing $T_i$. Since $S_i$ commutes
+with $T_i$, it acts on the finite set $Z^{T_i}$. A connected group fixes
+each point of a finite invariant set, so $Z^{S_i}=Z^{T_i}$. Conjugacy of
+maximal tori in $N$ \cite[Theorem~17.10]{Milne} gives $g\in N$ with
+$gS_1g^{-1}=S_2$. Thus $gZ^{T_1}=Z^{T_2}$.
+\end{proof}
+
+For an isomorphism $f:X_\theta\to X_{\theta'}$, apply
+Lemma~\ref{lem:align} to $D$ and the action $f^{-1}D'f$ on $X_\theta$,
+where $D'$ is the target diagonal torus. Then $F=f\circ g$ matches the
+sets of coordinate planes. We need no assertion that $D$ itself acts
+as a maximal torus or that $F$ intertwines the two actions.
+
+\begin{lemma}\label{lem:line}
+Let a torus $T$ act algebraically on a projective variety
+$Z\subseteq\PP^N$ over an algebraically closed field. If a line $C$
+in $Z$ contains two distinct $T$-fixed points, then $T$ stabilizes $C$.
+\end{lemma}
+\begin{proof}
+The map $(t,z)\mapsto(t,tz)$ is an automorphism of $T\times Z$ over
+$T$. The image of $T\times C$ is therefore a flat family of curves
+in $T\times\PP^N$. Its Hilbert polynomial is constant because $T$ is
+connected \cite[III, Theorem~9.9]{Hartshorne}. In particular every
+translate of $C$ has degree one. Each translate is isomorphic to
+$\PP^1$, and the ambient hyperplane bundle pulls back to
+$\mathcal O_{\PP^1}(1)$. Thus it is a line. It contains the same two
+fixed points, which determine a unique line in $\PP^N$.
+\end{proof}
+
+\newpage
+\begin{proposition}\label{prop:graph}
+Over an algebraically closed field, any isomorphism $F:X_\theta\to
+X_{\theta'}$ matching the coordinate planes induces a graph isomorphism
+$\Gamma_\theta\simeq\Gamma_{\theta'}$.
+\end{proposition}
+\begin{proof}
+Write adjacent indices as $I=D_0\cup\{a\}$ and $J=D_0\cup\{b\}$.
+The family
+\[
+ C=\big\{\,V_{D_0}\oplus K(s e_a+t e_b):[s:t]\in\PP^1_K\,\big\}
+\]
+is a Pl\"ucker line with endpoints $V_I,V_J$. Here $K$ is the ground
+field. The two potentially nonzero Pl\"ucker coordinates are indexed by
+$I,J$, so Lemma~\ref{lem:supp} places $C$ in $X_\theta$. Its only
+coordinate planes are the endpoints.
+
+The target torus acts on the source via $F$ and fixes both endpoints.
+Lemma~\ref{lem:line} makes $F(C)$ stable under the target torus. It
+contains exactly two coordinate planes, since $F$ matches the two fixed
+sets bijectively. Choose $z$ on $F(C)$ different from those planes.
+For each $L\in\supp(z)$, multiply the columns outside $L$ by $u\in K^*$.
+The $L$-coordinate stays nonzero and each other Pl\"ucker coordinate
+acquires a positive power of $u$. At $u=0$ this curve extends to $V_L$,
+which lies in $F(C)$ by closedness. Consequently $z$ has at most two
+nonzero coordinates, and it has at least two since it is not a coordinate
+plane. Its two bases index the image endpoints.
+
+Two bases that are the only bases of a column matroid differ by a single
+exchange. Indeed, remove any element of the first basis outside the
+second. Some element of the second basis restores full rank and the
+resulting basis must be the second one. This proves adjacency of the
+images. Applying the same argument to $F^{-1}$ proves the converse.
+\end{proof}
+
+\sect{Recovering the skew poset}\label{sec:reconstruct}
+Represent an $m$-subset $I$ by a path from $(0,0)$ to $(n-m,m)$
+whose $i$th step is north if $i\in I$ and east otherwise. Set
+\[
+ H(t)=|A\cap[t]|,\qquad L(t)=|B\cap[t]|,\qquad 0\le t\le n.
+\]
+The condition $A\le I\le B$ means exactly
+$L(t)\le |I\cap[t]|\le H(t)$ for every $t$.
+Thus $\BB_\theta$ is the set of bases of the lattice path matroid
+bounded by the paths of $B$ and $A$ \cite[Theorem~2.1]{BdM}.
+
+\paragraph{The boxes between the paths.}
+A box with southwest corner $(x,h)$ has diagonal index $t=x+h+1$.
+For $r=h+1$ it lies in the skew diagram precisely when
+\[
+ \lambda_{m+1-r}\le x<\nu_{m+1-r}
+ \quad\Longleftrightarrow\quad a_r\le t<b_r
+ \quad\Longleftrightarrow\quad L(t)\le h<H(t).
+\]
+In particular a common vertex of the paths gives an empty diagonal.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:align} and Proposition~\ref{prop:graph}, the two
+unlabelled basis graphs are isomorphic. We explain how much of the
+diagram an abstract graph determines.
+
+\smallskip
+\noindent\emph{Step 1. Identify the components.}
+Cut the two paths at every common vertex. Any path between them must
+pass through each cut. Choices on the successive intervals are
+independent, so the matroid is the direct sum of the matroids on
+these intervals. A single common step contributes a loop if east and a
+coloop if north. Every longer piece has boundaries meeting only at the
+endpoints. Its matroid is connected by \cite[Theorem~3.5]{BdM}.
+
+These longer pieces correspond exactly to the connected components
+of the box poset. An edge between boxes changes the diagonal index by
+one, so no edge can cross an empty diagonal. In a run of nonempty
+diagonals the first contains one box, since the gap $H-L$ can grow by
+at most one per step. If $t-1$ and $t$ are both in the run, every
+height $h$ on diagonal $t$ has $h$ or $h-1$ on diagonal $t-1$.
+Indeed $h\ge L(t-1)$ and $h\le H(t-1)$, so only $h=H(t-1)$ requires
+using $h-1$. The preceding diagonal is nonempty, making that choice
+possible. These boxes share a side. Induction proves connectivity
+within the run. Undirected side adjacency and poset connectivity
+coincide since the side relations generate the order.
+
+\smallskip
+\noindent\emph{Step 2. Recover each piece.}
+By Pineda-Villavicencio and Schr\"oter \cite[Theorem~13]{PVS}, an
+abstract basis exchange graph determines its matroid up to relabelling,
+duality on individual connected components, and insertion or deletion of
+loops and coloops. The latter contribute no boxes. Hence the nontrivial
+connected matroid components match in pairs, each up to duality.
+
+Bonin and de Mier \cite[Theorem~5.6]{BdM} prove that a connected lattice
+path matroid determines its bounding paths up to a half-turn. A half-turn
+reverses the box order. Dualizing replaces each basis by its complement,
+so the associated paths interchange north and east. This reflects the
+region in the line $y=x$, exchanging right and down steps with up and
+left steps, respectively. This too reverses the order. Performing both
+operations preserves the order. Translations introduced by cutting the
+paths have no effect.
+
+Each matched component therefore admits an order isomorphism or
+anti-isomorphism, independently of all the others. If a basis graph
+has a single vertex, its two boundary bases agree, so the diagram is
+empty on both sides. This completes the proof.
+\end{proof}
+
+\paragraph{Why duality is unavoidable.}
+For $d\ge2$, a single row of $d$ boxes and a single column of $d$ boxes
+give the same abstract graph. Their matroids, after removing fixed
+steps, are the uniform matroids of ranks $1$ and $d$ on $d+1$
+elements. Both graphs are complete on $d+1$ vertices. Hence the graph cannot in general distinguish a connected matroid
+from its dual.
+
+\newpage
+\appendix
+\sect{A finite-field proof of alignment}\label{app:finite}
+We give a second proof that an isomorphism over $\CC$ yields a graph
+isomorphism. Since the graph depends only on the skew shape, we can
+pass to a different field and replace algebraic group arguments by
+finite group theory.
+
+\paragraph{Specialization.}
+An isomorphism of the two complex varieties gives an isomorphism of
+the corresponding reduced loci over $K=\overline{\FF}_p$ for some prime
+$p$. Here are details that ensure reduction of the equations causes
+no difficulty. For each locus take the homogeneous ideal $J$ generated
+by the Pl\"ucker relations and all disallowed Pl\"ucker coordinates.
+These generators have integer coefficients. Over $\CC$ choose finite
+homogeneous generators $h_i$ of $\sqrt{J_{\CC}}$. By
+Lemma~\ref{lem:supp} their projective zero scheme is the reduced locus.
+
+Choose a finitely generated $\mathbb Z$-subalgebra $R\subset\CC$
+containing the coefficients of the $h_i$ for both models and witnesses
+to the inclusions
+\[
+ J_R\subseteq(h_i)_i,\qquad h_i^{N_i}\in J_R\quad\text{for every }i
+\]
+for suitable positive $N_i$. Such witnesses are just finitely many
+polynomial identities. The two systems thus have the same zero sets
+after any field specialization. The projective models defined by the
+$h_i$ have finite presentation. By \cite[Tag 01ZM]{Stacks}, after
+enlarging $R$ within $\CC$ by finitely many elements, the isomorphism,
+its inverse and both inverse identities descend to $R$. A maximal
+ideal of $R$ has finite residue field \cite[Tag 00FZ]{Stacks}.
+Extend this field to $K$ and take reductions. The recorded identities
+give exactly the required rank loci.
+
+\paragraph{Fixed points and Sylow subgroups.}
+Write $f$ for this isomorphism over $K$. Choose a prime $\ell$ greater
+than $p,n,n',|\BB_\theta|,|\BB_{\theta'}|$. Over a common finite
+subfield $\FF_q$ define both varieties, $f,f^{-1}$ and a primitive
+$\ell$th root $\zeta$. Such a field exists since the data involve
+only finitely many elements of $K$. On each side multiply column $i$
+by $\zeta^i$, giving automorphisms $u,v$ of period dividing $\ell$.
+The distinct eigenvalues imply that the invariant planes are coordinate
+planes, by polynomial projection onto the eigenlines.
+
+On $S=X_\theta(\FF_q)$ let $G$ be the finite permutation group generated
+by the restrictions of $u$ and $f^{-1}vf$. Their cyclic subgroups $A_0,B_0$
+have fixed sets equal to the source coordinate planes and the inverse
+images of the target coordinate planes, respectively. All these points
+are rational over $\FF_q$. Take Sylow $\ell$-subgroups $P\supseteq A_0$
+and $Q\supseteq B_0$. Orbit sizes give
+\[
+ S^P\subseteq S^{A_0},\qquad
+ |S^P|\equiv |S|\equiv |S^{A_0}|\pmod\ell,\qquad |S^{A_0}|<\ell .
+\]
+Thus $S^P=S^{A_0}$, and likewise $S^Q=S^{B_0}$. A conjugator taking
+$P$ to $Q$ matches the two fixed sets. Lift it by the same word in
+$u,f^{-1}vf$ and their inverses. Composing $f$ with this lift matches
+the coordinate planes. Proposition~\ref{prop:graph} and the reconstruction
+in Section~\ref{sec:reconstruct} now apply.
+
+\newpage
+\sect{Relation to the Lean formalization}\label{app:lean}
+The companion formalization proves the following theorem in
+\texttt{ComplexConjecture.lean}.
+\begin{center}
+\texttt{Richardson.Rows.complex\_converse}
+\end{center}
+Its input is
+a pair of valid corridors and a biregular bijection of their rank loci
+over $\CC$. The output is a bijection between the connected components
+of their box posets with an isomorphism or anti-isomorphism on each pair.
+The file \texttt{Audit.lean} expands these data in \texttt{Richardson.Audit.expanded}.
+
+\paragraph{From the classical statement to the formal input.}
+The prefix heights $L,H$ of Section~\ref{sec:reconstruct} start at zero,
+end at $m$, have increments zero or one and satisfy $L\le H$. In
+\texttt{Flags.lean}, a point is an $m$-dimensional row space, encoded by
+vectors padded by zeros beyond the first $n$ coordinates. A frame means
+that restriction to the indicated coordinates is bijective. This is
+equivalent to the corresponding maximal minor being nonzero.
+The two tests at each $t$ bound the ranks of projection onto the first
+$t$ and last $n-t$ coordinates by $H(t)$ and $m-L(t)$, respectively.
+By rank-nullity these are
+\[
+ \dim(U\cap E_t)\ge m-H(t),\qquad \dim(U\cap F_t)\ge L(t).
+\]
+Evaluating at $a_r-1$ and $b_r$ gives \eqref{eq:flags}. Conversely, for
+$H(t)<m$ use $r=H(t)+1$ and $t\le a_r-1$. For $L(t)>0$ use
+$r=L(t)$ and $b_r\le t$. The remaining inequalities are automatic.
+
+In a pivot chart the normalized matrix has an identity pivot block.
+The other entries are affine coordinates and the locus is closed there
+by the minor equations. Given an isomorphism and a source point, choose
+a target chart containing its image. The preimage is open, so in the
+source chart one may shrink to a principal open around the point.
+Every target entry pulls back there to a regular function, hence to a
+quotient of polynomials with denominator nonzero at the point. These are
+exactly the local tests required by \texttt{ChartRegular}. The inverse
+satisfies the same tests. The formula $(x,h)=(t-1-h,h)$ in
+Section~\ref{sec:reconstruct} identifies the formal cells and their right
+and down steps with the boxes and order generators of $P(\theta)$.
+
+\paragraph{Proof routes.}
+Lean transfers the chart data through an ultraproduct of algebraic
+closures of prime fields and uses the Sylow argument of
+Appendix~\ref{app:finite}. It proves the needed rigidity for exchange lines by local
+calculations in two reciprocal charts and proves the reconstruction directly
+for lattice paths. The comparison above is mathematical. The project does
+not formalize a comparison with a separate scheme-theoretic Grassmannian
+or the maximal-torus proof of Lemma~\ref{lem:align}.
+
+\paragraph{Acknowledgement of AI assistance.}
+OpenAI's ChatGPT was used in developing and checking the arguments,
+preparing the \LaTeX{} write-up, and translating the proof into Lean~4.
+
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{7pt}
+\bibitem{BdM} J. E. Bonin and A. de Mier,
+\emph{Lattice path matroids: structural properties},
+European J. Combin. \textbf{27} (2006), 701--738.
+\arx{math/0403337}.
+\bibitem{Brion} M. Brion,
+\emph{Notes on automorphism groups of projective varieties}.
+\href{https://www-fourier.univ-grenoble-alpes.fr/~mbrion/autos_final.pdf}{Author's notes}.
+\bibitem{Buch} A. S. Buch,
+\emph{Cominuscule Richardson varieties}, preprint (2026).
+\arx{2610.18680}.
+\bibitem{Hartshorne} R. Hartshorne,
+\emph{Algebraic Geometry}, Graduate Texts in Mathematics~52,
+Springer, 1977.
+\bibitem{Milne} J. S. Milne,
+\emph{Algebraic Groups: The Theory of Group Schemes of Finite Type over a Field}.
+\href{https://www.jmilne.org/math/Books/iAG2022.pdf}{Online edition},
+Theorems 8.27 and 17.10.
+\bibitem{PVS} G. Pineda-Villavicencio and B. Schr\"oter,
+\emph{Reconstructibility of matroid polytopes}, SIAM J. Discrete Math.
+(2022). \href{https://doi.org/10.1137/21M1401176}{doi:10.1137/21M1401176}.
+\arx{2010.10227}.
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/01ZM}{Tag 01ZM} and
+\href{https://stacks.math.columbia.edu/tag/00FZ}{Tag 00FZ}.
+\bibitem{TX} M. \c{T}arigradschi and W. Xu,
+\emph{The isomorphism problem for Grassmannian Schubert varieties},
+J. Algebra (2023).
+\href{https://doi.org/10.1016/j.jalgebra.2023.06.020}{doi:10.1016/j.jalgebra.2023.06.020}.
+\arx{2205.12814}.
+\end{thebibliography}
+\end{document}
+

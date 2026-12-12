@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,listings}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\definecolor{navy}{HTML}{16334A}
+\definecolor{jade}{HTML}{00695E}
+\usepackage[colorlinks=true,linkcolor=jade,citecolor=jade,urlcolor=jade]{hyperref}
+\hypersetup{pdftitle={Recovering a cominuscule skew shape from its Richardson variety},pdfauthor={Akshat}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}COMINUSCULE RICHARDSON VARIETIES}
+\fancyhead[R]{\small\sffamily\color{jade}PROOF DRAFT \quad / \quad AKSHAT}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{jade}RESEARCH DRAFT \quad / \quad 12 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries\color{navy} Recovering a cominuscule skew shape\\[4pt] from its Richardson variety}\\[10pt]
+{\large Akshat}
+\end{center}
+\begin{abstract}
+We propose a proof of the classification predicted by Buch's Conjecture~1.5. We specify how lengths are read when all boxes are short in the original embedding. The abstract variety determines a graph of invariant curves with integral edge lengths. Its shortest-path metric recovers the Euclidean configuration of fixed weights, hence the marked root system. The main combinatorial issue is recognizing a spinor interval when an isometry moves the parity coordinate. We resolve this using two-coordinate restrictions of binary prefix polytopes. The exceptional cases use a finite exact calculation included at the end. The reverse implication follows by reconstructing the simple-root labels of the boxes.
+\end{abstract}
+
+\section{Statement and conventions}
+A closed Richardson variety is the intersection of a Schubert variety with an opposite Schubert variety. The question is what survives when we forget both the surrounding flag variety and the two flags. In particular, exchanging the flags suggests why the direction of the box order might be lost.
+
+
+Work over an algebraically closed field. Use the notation of Buch \cite{B}. For a cominuscule homogeneous space $X=G/P$ write $\PP_X$ for its box poset. Straight shapes are its lower ideals. For $\mu\subseteq\lambda$ the skew shape $\theta=\lambda\setminus\mu$ indexes the closed Richardson variety $X_\lambda^\mu$, denoted by $X_\theta$ up to isomorphism. A box has a simple-root label $\delta(b)$ as in \cite[\S4.2]{B}. Its root length agrees with that of its label.
+
+\begin{thm}\label{main}
+For nonempty connected skew shapes, possibly in different cominuscule spaces over the same field,
+\[
+ X_\theta\simeq X'_{\theta'}\quad\Longleftrightarrow\quad
+ \theta\simeq\theta'\ \text{or}\ \theta\simeq(\theta')^\op
+\]
+as posets preserving long and short boxes, with lengths normalized as below.
+\end{thm}
+
+\paragraph{A necessary convention.}
+Buch requires a long/short poset to contain a long box in each component \cite[before Conj.~1.5]{B}. To make this definition applicable even to a skew shape of only short boxes, we read lengths in the minimal embedding. This amounts to declaring every box long if the whole connected shape was short. Indeed, passing to the supported simple roots restricts the Dynkin diagram, preserving labels by \cite[Prop.~4.9, Lemma~4.14, Rem.~4.16]{B}. A connected subsystem consisting entirely of short simple roots is simply laced. If both lengths occur they remain distinct. Thus for shapes already satisfying the long-box requirement the assertion uses exactly the original lengths. For an entirely short shape the normalization is our explicit interpretation of the statement.
+
+If one insists instead on unmodified ambient lengths even for wholly short shapes, the assertion is false. In $\mathrm{LG}(2,4)$ the box chain has lengths long, short, long. The middle singleton and the first singleton both give $\mathbb P^1$ (Bruhat covers), yet their ambient labels differ. This also explains why an ambient polarization cannot simply be assumed intrinsic.
+
+\paragraph{Reduction.}
+Replace both ambient spaces by their minimal embeddings, discard inactive group factors and take simply connected covers. Now the diagram is irreducible and $\delta(\theta)=\Delta$, the entire set of simple roots, by \cite[Rem.~4.16]{B}. We call this \emph{full support}. The replacement identifies the underlying box orders. A point, if allowed via the empty shape, is detected by dimension. All statements below concern the nonempty case.
+
+\section{Recovering the marked root system}
+
+Write $\gamma$ for the cominuscule node and $\omega$ for its fundamental weight. Normalize the Weyl-invariant inner product so that long roots have squared norm $2$. The fixed points of $Z=X_\lambda^\mu$ correspond to the weight set
+\[
+ V=\{w_\nu\omega:\ \mu\subseteq\nu\subseteq\lambda\}.
+\]
+The weights are distinct since the stabilizer of $\omega$ is the parabolic Weyl group. For the ambient maximal torus $T$, form a graph on $Z^T$ with one edge per irreducible invariant curve, weighted by degree in the fundamental polarization. We use the descriptions of fixed points, root curves and degrees in \cite[Thm.~4.5, \S5.1 and (4)]{B}. Throughout, a curve means a reduced irreducible closed curve. A torus-stable curve in $Z$ is also one in $X$, so there are only finitely many of them. In particular the curve of any Bruhat cover in the interval lies in $Z$. Indeed the positive root subgroup orbit from the upper endpoint is dense in the curve and contained in $X_\lambda$, and the negative root subgroup orbit from the lower endpoint is dense and contained in $X^\mu$.
+
+\begin{lem}\label{graph}
+The weighted graph is an invariant of the abstract variety $Z$.
+\end{lem}
+\begin{proof}
+Let $f:Z\longrightarrow Z'$ be an isomorphism. Write $L$ for the restriction of the fundamental ample bundle from the minimal ambient space, and similarly $L'$ on $Z'$. By \cite[Thm.~5.16(c),(d)]{B}, $\operatorname{Pic}(Z)\cong\mathbb Z$ and $L$ is its ample generator. Here we use both connectedness and the minimal embedding. Thus $f^*L'\cong L$, since the negative generator is not ample on a positive-dimensional projective variety.
+
+Use a common sufficiently large power $N$ of the two bundles and the complete linear systems. The pullback on sections identifies the two projective spaces, carrying the two embedded varieties onto each other. Denote the resulting common embedded variety by $Z$. Both ambient torus actions now act projectively linearly, since the fundamental bundles are linearized for the simply connected groups. Let $H$ be the reduced identity component of the projective linear stabilizer of $Z$. This is a connected linear algebraic group. Indeed the stabilizer is closed, as one sees by requiring preservation of the homogeneous ideal in the finitely many degrees of a set of homogeneous generators. The images of the acting tori are tori in $H$, allowing for kernels.
+
+Enlarge the two images to maximal tori of $H$. Each enlargement preserves exactly the same fixed points and invariant curves. To see this, its elements commute with the smaller torus, so they permute each of the two finite sets. The group of points of a torus over an algebraically closed field is divisible, since roots of every positive order exist. Its action on any finite set is trivial: if the set has $r$ elements, each element of the torus is an $r!$-th power and each permutation has order dividing $r!$. The converse inclusion follows from containment of the smaller torus.
+
+Maximal tori in $H$ are conjugate \cite[Thm.~17.10]{M}. A conjugating element therefore identifies the two finite incidence structures. As it is projective linear, it preserves degrees for $L^N$, and dividing by $N$ gives the assertion for $L$. It is this adjusted isomorphism that identifies the graphs. We make no equivariance assertion about $f$ itself.
+\end{proof}
+
+\begin{lem}\label{distance}
+For vertices $x,y\in V$ the weighted shortest-path distance is
+\[
+ d(x,y)=\tfrac12\|x-y\|^2.
+\]
+\end{lem}
+\begin{proof}
+The coefficient of $\gamma$ in any root is $0,\pm1$, and $\gamma$ is long. Hence $(x,\alpha)\in\{0,\pm1\}$ for every root $\alpha$. Along any directed edge $x\to z$ choose the sign of its root $\alpha$ so that
+\[
+ (x,\alpha)=1,\qquad z=x-a\alpha,\qquad
+ a=2/(\alpha,\alpha).
+\]
+Here $a$ is the curve degree by the root-curve formula. Put $D_y(x)=\|x-y\|^2/2$. All weights have the same norm, so
+\[
+ D_y(x)-D_y(z)=(z-x,y)=-a(\alpha,y)\in\{-a,0,a\}.
+\]
+Every path to $y$ therefore costs at least $D_y(x)$.
+
+It remains to find an improving edge from every $x\ne y$.
+
+\smallskip\noindent\emph{From a polytope edge to a curve.}
+Embed $Z$ in $\mathbb P(H^0(Z,L^N)^*)$ as above, using the ambient torus linearization. The weight of the line at $wP$ is $Nw\omega$, since the fiber of $L$ there has weight $-w\omega$. Choose a point $[v]$ whose support $S$ contains every weight which occurs in a nonzero component of some point of $Z$. This is possible by irreducibility, by intersecting finitely many nonempty open sets.
+
+The hull of $S$ is $N\conv V$. Indeed $NV\subset S$ by the choice of $v$. Conversely, expose a vertex of $\conv S$ by a cocharacter of the torus. Such a cocharacter exists since the supporting inequalities are rational and we can clear denominators. More explicitly, if $\eta$ is a cocharacter and $b=\min_{\chi\in S}\langle\chi,\eta\rangle$, the limit at zero is
+\[
+ \lim_{t\to0}\eta(t)[v]=
+ \left[\sum_{\langle\chi,\eta\rangle=b}v_\chi\right],
+\]
+as is seen by dividing by $t^b$. This limit lies in $Z$ since $Z$ is closed. For a vertex the limit is a fixed point, even if the weight space has dimension greater than one. Hence every vertex belongs to $NV$.
+
+Now expose an edge, using the zero cocharacter if the edge is the whole hull. The limiting point has support on the edge, including both ends. The orbit dimension is one: its projective stabilizer is cut out by the ratios of the support characters, whose differences span a lattice of rank one. The orbit closure is therefore an irreducible invariant curve. Exposing its two ends in turn shows it contains the corresponding fixed points, which are unique because their weights are distinct. This proves the required edge inclusion.
+
+\smallskip\noindent\emph{Finding an improving edge.}
+On $V$ the functions $D_a(v)$ are restrictions of affine functions, by equality of all norms. With $x\ne y$, choose $z\ne x$ maximizing
+\[
+ r=\frac{D_y(x)-D_y(z)}{D_x(z)}
+\]
+and among ties minimize $D_x(z)$. The maximum is positive by the candidate $z=y$. The function $D_y+rD_x$ has minimum at $x,z$ and possibly other tied vertices. On this minimizing set $D_x+D_z$ has the same value $D_x(z)$ at $x,z$ and strictly larger value at every other vertex $v$, since $D_x(v)\ge D_x(z)$ and $D_z(v)>0$. Adding a sufficiently small positive multiple of $D_x+D_z$ therefore exposes precisely $[x,z]$ by finiteness. Thus there is an edge to $z$ and $D_y$ decreases by its degree. Iterating terminates at $y$ with total cost $D_y(x)$.
+\end{proof}
+
+\begin{prop}\label{recover}
+If the varieties are isomorphic, some orthogonal map identifies their fixed weight sets and root systems. Their marked Dynkin diagrams are isomorphic.
+\end{prop}
+\begin{proof}
+Each box occurs as a step of a maximal chain from $\mu$ to $\lambda$. The step is a simple reflection with label $\delta(b)$, so its weight difference is a nonzero multiple of that simple root. Full support implies that $V$ affinely spans the real root space. Lemma~\ref{distance} determines all Euclidean distances and thus the configuration up to affine isometry by polarization about any vertex. The unique circumcenter is the origin, so the isometry is linear.
+
+Take both signs of $(x-z)/a$ for every edge of degree $a$. These vectors are roots and contain all simple roots up to sign. Closing under their reflections gives exactly the root system. After a Weyl adjustment the root-system identification matches dominant chambers. The unique dominant member of the full Weyl orbit containing the image of $V$ is the target fundamental weight. This identifies the marked node. The adjustment is used only to identify the marked type; we retain the original isometry on the subsets.
+\end{proof}
+
+We can now use a common marked type. In rank two identify $B_2=C_2$ with the long node marked. Use $A_3$ for $D_3$ and triality to treat all marked $D_4$ cases as quadrics. For $D_n$ with $n\ge5$ the spin nodes may be interchanged. The proof below covers the standard list of irreducible cominuscule spaces.
+
+\section{Type A and the quadrics}
+
+\paragraph{Type A.}
+In $\mathrm{Gr}(k,N)$ the weights are incidence vectors of $k$-subsets translated by $-(k/N)\mathbf1$. The root-system isometries are coordinate permutations, possibly composed with negation. In the latter case complement the subsets, which reverses the prefix order between ranks $k$ and $N-k$. In fact the image of a weight under negation has $N-k$ positive coordinates, so the target rank is then $N-k$. Thus the two subsets of the weight orbit give isomorphic lattice path matroids after possible complementation.
+
+Indeed the Bruhat interval consists of all binary paths of fixed endpoint between two bounding paths. Every internal prefix varies by full support (each simple adjacent interchange occurs). Consequently the paths have no common internal vertex. By \cite[Thms.~3.5, 5.6]{BM} the matroid is connected and recovers the bounding pair up to a half-turn. This preserves or reverses the box order. Equivalently the interval of paths is recovered up to order reversal, and its join-irreducibles recover the skew shape, since the interval is the ideal lattice of that shape. For any finite poset $P$, reversing its ideal lattice gives the ideal lattice of $P^\op$ by complementation.
+
+\paragraph{Quadrics.}
+In the vector representation of $B_n$ or $D_n$ the weights are $\pm e_i$. The order runs from $e_1$ through $e_n$ and back through $-e_n,\ldots,-e_1$, with the two central terms incomparable in type $D$. This follows by applying the simple reflections, using \cite[Thm.~4.5]{B}. In $B$ the central step is short. In $D$ both fork labels must occur. In either case full support forces the interval to consist of
+\[
+ e_a,\ldots,e_n,\quad -e_n,\ldots,-e_b,
+ \qquad \min(a,b)=1.
+\]
+In $D$ one has $a,b\le n-1$: an interval with a central endpoint uses at most one fork label. Since $|V|=2n+2-a-b$ and the rank $n$ is already known, the size of $V$ determines the unordered pair $\{a,b\}$. Interchanging endpoints in this description is order reversal by negation. The box orders follow as in type A. Lengths are automatic in $D$ and the central step is preserved in $B$.
+
+\section{Shifted shapes and binary prefix intervals}
+
+Compare \cite[\S\S2,4]{C} for the type $C$ lattice paths, with our coordinate order reversed. The Lagrangian Grassmannian of type $C_m$ and either spinor variety of type $D_{m+1}$ have the shifted staircase
+\[
+ 1\le r\le c\le m
+\]
+in coordinate order. In type $C$ the diagonal is long and the other boxes are short. In type $D$ all boxes are long. Here are explicit conventions for the weights and labels. A straight shape is a strict partition whose parts form a subset of $[m]$. Encode it by the word $x=(x_1,\ldots,x_m)$ with $x_i=1$ when $m+1-i$ is a part. Containment is coordinatewise comparison of the prefix sums $s_t(x)=\sum_{i\le t}x_i$, since these count rows at least a given length.
+
+In type $C$ the weight has signs $(-1)^{x_i}$ on the $e_i$ with $\|e_i\|^2=1/2$. In spin type choose the highest weight $\frac12\sum e_i$ with orthonormal $e_i$. Append the bit $p=\sum x_i\bmod 2$ and use all $m+1$ signs with coefficient $1/2$. Indeed adding an off-diagonal box $(r,c)$ increases a part by one and exchanges adjacent bits $01\to10$ at index $m-(c-r)$. A diagonal box adds a part of size one, toggling the last ordinary bit. In spin type this toggles the parity bit too, alternating the two fork reflections according to the parity of the preceding number of rows. These moves start at the dominant weight and give precisely the simple lowering steps. This verifies the model and gives the simple labels used below.
+
+Write
+\[
+ \F(L,U)=\{x\in\{0,1\}^m:L_t\le s_t(x)\le U_t,\ 1\le t\le m\}
+\]
+where $L,U$ are prefix counts of the two boundary words. Every bound is attained. Full support means $L_t<U_t$ for every $t$, and in spin type also $U_m-L_m\ge2$, because the final diagonal must contribute both fork labels. Indeed the number of steps on diagonal $c-r=m-t$ along a maximal chain is $U_t-L_t$.
+
+In these coordinates a signed permutation means a permutation of bits and independent bit complements. Proposition~\ref{recover} gives such a map between the two configurations: in $C$ it permutes the long root axes, and in $D_n$, $n\ge5$, all root automorphisms are signed permutations (the Weyl group and the fork interchange). The parity bit in type $D$ need not stay in place.
+
+\begin{lem}\label{prefix}
+If two strict-gap families $\F(L,U)$ are equivalent by a signed permutation, their prefix bounds are identical up to the simultaneous change
+\[
+ (L_t,U_t)\longmapsto(t-U_t,t-L_t).
+\]
+\end{lem}
+\begin{proof}
+The real polytope given by the same inequalities and $0\le x_i\le1$ is the convex hull of the words. In prefix coordinates its inequalities are integer bounds on differences $s_j-s_i$ including $s_0=0$. At a vertex the tight differences must connect every index to $0$, since otherwise one can move an entire component in both directions. All vertices are thus integral.
+
+The polytope is full dimensional. For each $i$ one can make two paths differing only at bit $i$: at time $i-1$ reach height $L_i$, which is feasible since $L_i\le U_{i-1}$ by strict gap and unit increments (also for $i=1$). Every intermediate height is reachable by induction. From time $i$ follow $L_t$ or $L_t+1$. These pairs give all coordinate directions.
+
+Every facet supported on more than one coordinate has normal proportional to $\mathbf1_{[t]}$ for some $t\ge2$, since every facet comes from a defining inequality. Call these the nonsingleton facets. Their supports are nested, with a unique support of each occurring size. A signed permutation between the polytopes must preserve each such support as a set, and its signs must be uniform on the largest one. After a possible global complement those signs are positive. Coordinates beyond the largest support are free cube factors: the only possible remaining facets are coordinate bounds, and a bounded full-dimensional factor requires both bounds. The same applies to the entire cube when there are no nonsingleton facets.
+
+Thus the transformed nonsingleton inequalities and the cube bounds define exactly the original polytope: each support is unchanged, and each inequality on it has the same constant. Taking the minimum and maximum of every prefix sum proves the claim.
+\end{proof}
+
+For clarity, the boxes on diagonal $c-r=m-t$ are exactly
+\[
+ (r,c)=(h+1,h+1+m-t),\qquad L_t\le h<U_t.
+\]
+Under simultaneous complementation $h$ becomes $t-1-h$. In box coordinates this is $(r,c)\mapsto(m+1-c,m+1-r)$, reversing the order and preserving the diagonal. This proves necessity in type $C$, including preservation of lengths.
+
+\section{The parity coordinate in spin type}
+
+Write $\wt(z)$ for the number of ones of a word $z$. Let $\widehat\F$ denote the even extension of $\F$, obtained by appending its parity bit. The next lemma is the step needed to apply Lemma~\ref{prefix} to spinors.
+
+\begin{lem}\label{parity}
+Let both prefix families have strict gaps and final gap at least two. If their even extensions are equivalent by a signed permutation, the original families are equivalent by a signed permutation.
+\end{lem}
+\begin{proof}
+Identify the two extended families using the given map, keeping track of the two coordinate orders and complement conventions. If the two discarded positions coincide we are done. Otherwise call the first discarded bit $p$ and the second $q$. In the first description the ordinary bits are $(z,q)$ in some order, and $p$ is their parity. In the second description the ordinary bits are $(z,p)$ up to signed permutation. Here $z$ denotes all the common coordinates. Use the first bit conventions unless explicitly stated. Set $l=L_m$, $u=U_m$ in the first family.
+
+A bit is \emph{forced} over a choice of the other bits when exactly one value is feasible. Over each feasible $z$ there are one or two possibilities for $q$, and the same number for $p$, with
+\[
+ p=q\mathbin{\mathrm{xor}}\bigl(\wt(z)\bmod2\bigr).
+\]
+In any prefix family a bit forced to zero must be blocked by a tight upper bound involving that bit. Thus increasing another bit cannot change forced zero into forced one. Dually decreasing cannot change forced one into forced zero. In particular, on a square of four feasible choices of other coordinates a forced bit cannot alternate in checkerboard fashion, even after signed changes of coordinates.
+
+\medskip
+\noindent\textbf{Step 1. Restrictions on proper facets.}
+Consider a nonsingleton upper prefix facet $s_t=U_t$, $t<m$, containing the coordinate $q$ in its support. Some word on it has $q=0$, since the facet is not contained in the distinct hyperplane $q=1$ and its vertices are binary. Fix this word's first $t$ bits. The bit $q$ is forced to zero whatever feasible suffix is attached.
+
+If $u-U_t\ge2$, follow the upper path after $t$, making its last two rises independently optional. All four choices are feasible: before the first optional rise one follows $U$, and afterwards the height is at least $u-2\ge l$. Now $p$ alternates on a square in $z$, impossible for the second description. On the other hand $u=U_t$ would force the entire suffix to zero on the facet, placing it in the intersection of the prefix hyperplane and the independent hyperplane $x_m=0$. Hence
+\[
+ U_t=u-1.
+\]
+The last rise is optional, producing adjacent $z$'s with the same forced $q$. By complementing the ordinary bits, the corresponding assertion for any proper nonsingleton lower facet containing $q$ is
+\[
+ L_t+(m-t)=l+1.
+\]
+Again there are adjacent $z$'s with the same forced $q$. Both conclusions hold symmetrically in the second description for facets involving $p$.
+
+\medskip
+\noindent\textbf{Step 2. Excluding an isolated exchange.}
+In the first family no restriction obtained by fixing all bits except $q$ and one other bit can consist of two opposite corners of the square. Indeed $00,11$ together force both intermediates by the prefix bounds. If exactly $01,10$ occur, excluding $00$ requires a tight lower facet containing both positions and excluding $11$ requires a tight upper facet containing both. To see this take a facet inequality violated at the excluded corner; an inequality using at most one of the free positions cannot exclude it. Both mixed words attain equality at each blocking facet.
+
+By Step 1 the upper equality requires total weight at least $u-1$ and the lower equality at most $l+1$. A total-weight facet gives the stronger bound $u$ or $l$ respectively. As $u-l\ge2$, both facets must be proper, $u=l+2$, and the weight must be $u-1=l+1$. Then every bit after the upper prefix must be zero and every bit after the lower prefix must be one. Both suffixes contain the last bit, a contradiction. The argument applies equally to the second family with $p$. Flipping any of the coordinates sends a pair of opposite corners to a pair of opposite corners, so this exclusion is independent of sign conventions.
+
+It follows that there are \emph{no} proper nonsingleton prefix facets involving $q$ in the first family. Otherwise the adjacent $z$'s in Step 1 with the same forced $q$ give opposite forced $p$'s, an isolated pair of opposite corners in the second family. The symmetric conclusion holds for $p$ there.
+
+\medskip
+\noindent\textbf{Step 3. Interchanging the two positions.}
+Only total-weight bounds can now force $q$, since a cube bound does not exclude an alternative binary value. A forced zero occurs only at $\wt(z)=u$ and a forced one only at $\wt(z)=l-1$. Thus if both kinds occur on $z$'s of different parity, their forced $p$ is the same. In the second description all these $z$'s would have the same weight in its own bit conventions, because the same forced value of $p$ again requires the same total-weight bound. But a signed permutation of $z$ changes parity by a fixed constant, so the two parities must still differ. This is impossible.
+
+Consequently all forced fibers have one common parity of $z$, if there are any. On them $p=q$ throughout or $p=1-q$ throughout. On every unforced fiber both bits range over both values. Hence replacing $q$ by $p$ with a single fixed choice of complement identifies the two ordinary projections. Restoring their order and sign conventions gives the claimed signed permutation.
+\end{proof}
+
+Lemmas~\ref{parity} and \ref{prefix} recover the spinor interval up to reversal. The underlying shape follows by taking join-irreducibles, with all lengths long.
+
+\section{The two exceptional spaces}
+
+By the diagram symmetry of $E_6$ only one marking for each of $E_6,E_7$ is required. We supply a finite proof using the entire code in Appendix~\ref{code}. The calculation uses integers, finite sets and exact tuple equality.
+
+Number a chain $0,\ldots,n-2$, attach $n-1$ at $2$, and mark $n-2$. Starting with the fundamental weight in simple-coroot pairing coordinates, repeatedly reflect at the first pairing equal to one. The weight is minuscule, so pairings are $0,\pm1$. Each step is a simple lowering move adding a box, and the terminal antidominant weight gives the full shape. The resulting list records the labels in a linear extension. The box order is the transitive closure of earlier-to-later pairs with equal or adjacent labels: such pairs are comparable and every cover occurs, by \cite[Lemma~4.6]{B}.
+
+Generate all ideals by successively adjoining the next box whenever its predecessors have been chosen, retaining also the choice to omit it. For each pair $I\subseteq J$ with every label present in $J\setminus I$, form the list of intermediate ideals. If $b(K)$ counts the labels in $K$ then its fixed weight is $\omega-\sum_i b_i(K)\alpha_i$. With $C$ the Cartan matrix, the squared distance between $K,H$ is
+\[
+ (b(K)-b(H))^{\mathsf T}C(b(K)-b(H)).
+\]
+Sort the distances in each row of the squared distance matrix, then sort the rows. This signature is invariant under every isometry. The exhaustive counts are
+\[
+\begin{array}{c|rrr|rr}
+ &\text{boxes}&\text{ideals}&\text{full-support intervals}&
+ \text{singleton keys}&\text{paired keys}\\\hline
+ E_6&16&27&77&5&36\\
+ E_7&27&56&442&10&216
+\end{array}
+\]
+For every shared signature the code verifies that the two shapes are related by the same order-reversing involution of the ambient poset. It constructs that involution by reversing each label chain, exchanging the two equal arms for $E_6$, and checks every order relation. Thus the signature suffices here. No general completeness of distance signatures is assumed. This finishes necessity.
+
+\section{From a box order to an isomorphism}
+
+For completeness we give a separate argument for the direction announced in \cite[after Conj.~1.5]{B}. It uses only the elementary classification of the labelled box posets and the same finite check.
+
+\begin{lem}\label{colours}
+On a connected full-support shape the order and lengths determine the partition of boxes by equal simple-root labels. They also determine the Dynkin diagram on these classes. Both reconstructions are unchanged by reversing the order.
+\end{lem}
+\begin{proof}
+Occurrences of any one label form a chain by \cite[Lemma~4.6]{B}. A skew shape is order-convex, so the entire interval between any two of its boxes is present. It is enough to recognize consecutive occurrences of a label in the full poset by the interval between them.
+
+\emph{All boxes long.} The diagram is simply laced by full support. Use the following test: the closed interval is the ordinal sum of a chain of $t$ elements, two incomparable elements, and another chain of $t$ elements, for some $t\ge1$. In a rectangle these are just the unit squares, joining consecutive occurrences on a common diagonal. In the even quadric the full box poset itself consists of two equal chain tails about two incomparable boxes. Simple labels along the tails run through the same path in opposite orders, with the two fork labels in the middle. Thus the test picks exactly the equal-label consecutive pairs.
+
+In the shifted spin staircase consecutive occurrences off the diagonal are $(r,c),(r+1,c+1)$ with $r<c$, bounding a square. Consecutive occurrences of each alternating diagonal label are $(r,r),(r+2,r+2)$, with $t=2$. To see that the list is exhaustive, an interval from $(r,c)$ to $(s,d)$ is the rectangle clipped by the wall row $\le$ column. If it contains a diamond it has $r<s$ and $c<d$. When $c>r$, the two possible first moves both exist, so the test requires $t=1$ and just a square. Likewise when $s<d$ there are two final moves. If both endpoints are diagonal, the interval is a shifted staircase, with just one incomparable pair precisely when $s-r=2$. For the exceptional posets the appendix checks the test on every closed interval against the consecutive label pairs. The sorted cardinalities of the principal downsets in the interval must be
+\[
+ 1,\ldots,t,\ t+1,t+1,\ t+3,\ldots,2t+2.
+\]
+This profile is equivalent to the test: the first $t$ elements necessarily form a chain, the next two each dominate it, and each later element dominates all preceding ones.
+
+\emph{Both lengths present.} Pair endpoints of four-element diamonds and endpoints of odd chains of at least three boxes whose middle box is short and all others long. In the odd quadric the full box order is a chain, with a single short box and long labels repeated in reverse order on either side. This gives exactly the second rule. In the Lagrangian staircase consecutive equal short labels give precisely the squares as above. Consecutive long diagonal boxes bound three-element chains with short middle. No longer chain interval with long endpoints occurs, since moving two diagonal steps already contains a diamond.
+
+In either case take the equivalence relation generated by the pairs. Join distinct classes whenever there is a cover between them. Every such pair is adjacent in the diagram. Conversely boxes with adjacent labels are comparable; the labels along a saturated chain between them form a walk in the Dynkin tree and must traverse the given edge. Lengths orient any multiple edge (there are no triple edges here). This proves the lemma.
+\end{proof}
+
+Suppose first there is a length-preserving order isomorphism. By Lemma~\ref{colours} identify the based root systems via the resulting diagram isomorphism. Choose corresponding linear extensions of the two shapes. The lists of simple labels $i_1,\ldots,i_s$ agree. Write $v$ for the weight of the lower endpoint. Just before the first step with label $i$, the weight is
+\[
+ v-\sum_{j<k}a_{i_j}\alpha_{i_j},\qquad
+ k=\min\{j:i_j=i\},\quad a_i=2/(\alpha_i,\alpha_i).
+\]
+Its inner product with $\alpha_i$ is $1$, since the step is a lowering step. Indeed the root pulled back to the dominant vertex is a positive root outside the parabolic subsystem. Thus the word determines $(v,\alpha_i)$ for every simple root. By full support it determines $v$ and then also the upper endpoint. The unique dominant weight in the orbit determines the marking. Since the groups are semisimple and simply connected, the Cartan matrix identification extends to the based root data by identifying fundamental weights. The isomorphism theorem for pinned groups \cite[Thm.~23.40]{M} therefore identifies the parabolics, both endpoints and the two opposite Borels. It restricts to an isomorphism of Richardson varieties.
+
+For an anti-isomorphism, translate the second Richardson variety by a representative of the longest Weyl element. This exchanges the two Borels and reverses the ambient Bruhat lattice. On the box poset it induces the duality obtained by taking complements of ideals and applying the associated order-reversing bijection. Cover labels transform by $\alpha_i\mapsto -w_0\alpha_i$, preserving lengths. Thus we are reduced to the preceding case, proving Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Scope and review status.}
+This proposed proof concerns abstract isomorphism of closed varieties. The finite check is part of the argument for the exceptional cases. It does not verify the general proof. A separate Lean development checks parts of the reconstruction, including the exceptional interval calculations. It does not prove Theorem~\ref{main} for varieties. In particular the geometric identifications in Section~2 are arguments on paper. This draft has not been independently refereed.
+
+\paragraph{AI acknowledgement.}
+OpenAI's ChatGPT assisted with developing the proposed arguments, writing and running the finite checks, preparing and revising the manuscript, and converting portions of the argument into Lean.
+
+\begin{thebibliography}{9}
+\bibitem{BM} J. Bonin and A. de Mier, \emph{Lattice path matroids: structural properties}, European J. Combin. \textbf{27} (2006), 701--738. \arx{math/0403337}.
+\bibitem{B} A. S. Buch, \emph{Cominuscule Richardson varieties}, \href{https://arxiv.org/html/2610.18680v1}{arXiv:2610.18680v1} (2026). Numbering follows version 1.
+\bibitem{C} D. M. Chen, M. Sanchez, J. Veliz and Z. Ying, \emph{Lattice Path Delta Matroids}, \arx{2311.15441}. See \S\S2 and 4 for the type $C$ model and polytope description.
+\bibitem{M} J. S. Milne, \href{https://www.jmilne.org/math/Books/iAG2022.pdf}{\emph{Algebraic Groups}}, Thms. 17.10 and 23.40.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Reproducible exceptional-type check}\label{code}
+Run \texttt{python3 exceptional.py} with assertions enabled. No external packages are required. In the listing, \texttt{down[i]} includes $i$ itself. Indices start at zero.
+\lstset{basicstyle=\ttfamily\fontsize{7.9}{8.6}\selectfont,keepspaces=true,columns=fullflexible,breaklines=true,showstringspaces=false,commentstyle=\color{jade},language=Python}
+\begin{lstlisting}
+"""Exact checks for the E6 and E7 cominuscule heaps. Run with python3."""
+from collections import Counter, defaultdict
+
+def check(n):
+    # Chain 0,...,n-2 with extra node n-1 at 2. Mark the long-arm end n-2.
+    adj = {frozenset((i,i+1)) for i in range(n-2)} | {frozenset((2,n-1))}
+    C = [[2 if i == j else -int({i,j} in adj) for i in range(n)] for j in range(n)]
+    weight = [int(i == n-2) for i in range(n)]
+    word = []
+    while 1 in weight:
+        i = weight.index(1)
+        word.append(i)
+        weight = [x-y for x,y in zip(weight,C[i])]
+    N = len(word)
+    assert N == {6:16,7:27}[n]
+    down = []
+    for i,a in enumerate(word):
+        d = {i}
+        for j in range(i):
+            if C[a][word[j]]:
+                d |= down[j]
+        down.append(d)
+    # Consecutive occurrences of a simple label.
+    pairs = set()
+    last = {}
+    for j,a in enumerate(word):
+        if a in last:
+            pairs.add((last[a],j))
+        last[a] = j
+    diamonds = set()
+    for j in range(N):
+        for i in down[j]-{j}:
+            interval = {k for k in down[j] if i in down[k]}
+            profile = sorted(len(down[k]&interval) for k in interval)
+            t = (len(interval)-2)//2
+            if t>=1 and profile == list(range(1,t+1))+[t+1]*2+list(range(t+3,2*t+3)):
+                diamonds.add((i,j))
+    assert pairs == diamonds
+    ideals = [set()]
+    for i in range(N):
+        ideals += [I|{i} for I in ideals if down[i]-{i} <= I]
+    assert len(ideals)=={6:27,7:56}[n]
+    counts = [Counter(word[i] for i in I) for I in ideals]
+    def distance(x,y):
+        delta = [x[i]-y[i] for i in range(n)]
+        return sum(C[i][j]*delta[i]*delta[j] for i in range(n) for j in range(n))
+    D = [[distance(x,y) for y in counts] for x in counts]
+    groups = defaultdict(list)
+    for I in ideals:
+        for J in ideals:
+            if not I<=J or len({word[i] for i in J-I})<n:
+                continue
+            V = [i for i,K in enumerate(ideals) if I<=K<=J]
+            key = tuple(sorted(tuple(sorted(D[i][j] for j in V)) for i in V))
+            groups[key].append((I,J))
+    print("E",n,"intervals",sum(map(len,groups.values())),
+          "keys",len(groups),Counter(map(len,groups.values())))
+    # Reverse each label chain. E6 exchanges its two arms of length two.
+    rho = [4,3,2,1,0,5] if n == 6 else list(range(7))
+    chains = [[i for i,c in enumerate(word) if c==a] for a in range(n)]
+    rev = {i:j for a in range(n) for i,j in zip(chains[a],reversed(chains[rho[a]]))}
+    assert len(rev)==N and all(rev[rev[i]]==i for i in range(N))
+    assert all((i in down[j]) == (rev[j] in down[rev[i]]) for i in range(N) for j in range(N))
+    def dual(I):
+        return set(range(N))-{rev[i] for i in I}
+    for g in groups.values():
+        i,j=g[0]
+        assert all((a,b) in [(i,j),(dual(j),dual(i))] for a,b in g)
+    print("All checks passed.")
+for n in [6,7]:
+    check(n)
+\end{lstlisting}
+\end{document}
+
